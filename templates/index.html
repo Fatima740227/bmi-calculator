@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BMI Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf0f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            width: 350px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #263b59;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            margin-top: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 25px;
+            background: #426b9c;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #294d78;
+        }
+
+        .result {
+            text-align: center;
+            margin-top: 20px;
+            color: #263b59;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>BMI Calculator</h1>
+
+        <form method="POST">
+
+            <label>Weight (Kg)</label>
+            <input
+                type="number"
+                name="Weight"
+                step="any"
+                min="0.1"
+                required
+            >
+
+            <label>Height (cm)</label>
+            <input
+                type="number"
+                name="Height"
+                step="any"
+                min="0.1"
+                required
+            >
+
+            <button type="submit">Calculate</button>
+
+        </form>
+
+        {% if bmi is not none %}
+        <div class="result">
+            Your BMI is: {{ bmi }}
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="result">
+            {{ error }}
+        </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
